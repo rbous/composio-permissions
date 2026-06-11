@@ -1,0 +1,19 @@
+# User-owned policy overrides, merged over the generated policy at decision
+# time. Edit freely - regenerating policy-catalog.yaml never touches this file.
+#
+# Resolution precedence (first match wins):
+#   tools pin > account+toolkit > account tier > toolkit > generated policy
+#
+# Tiers: READ, WRITE_REVERSIBLE, EXTERNAL_COMMS, DESTRUCTIVE, FINANCIAL_PRIVILEGED
+# Actions: ALLOW, ELICIT, DENY
+
+accounts:
+  personal:
+    toolkits: {}
+    tiers:
+      DESTRUCTIVE: DENY           # destructive actions are never up for approval
+      FINANCIAL_PRIVILEGED: DENY
+
+toolkits: {}
+
+tools: {}
